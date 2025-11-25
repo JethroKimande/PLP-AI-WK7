@@ -1,0 +1,40 @@
+# Virtual Environment
+envn/
+venv/
+ENV/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data files (if large)
+*.csv
+!**/data/raw/compas/compas-scores-two-years.csv
+
+# Generated figures (optional - uncomment if you want to exclude)
+# figures/*.png
+
+# Logs
+*.log
+

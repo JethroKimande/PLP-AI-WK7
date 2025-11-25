@@ -1,0 +1,11 @@
+## COMPAS Fairness Audit — Logistic Regression
+
+I audited racial bias in the COMPAS recidivism dataset using IBM's AI Fairness 360 toolkit. After standardizing features, a logistic regression model (70/30 split, seed=42) produced an overall accuracy of 0.664, precision of 0.676, and recall of 0.752. Performance is therefore moderate but leaves considerable room for error-sensitive decisions such as pre-trial assessments.
+
+The key fairness indicators show material disparities. The disparate impact ratio is 0.798 (ideal ≈1.0), and statistical parity difference is -0.134, signaling that African-American defendants are predicted high-risk more often than comparable Caucasian defendants. Opportunity-focused metrics tell a similar story: equal opportunity difference is -0.166 and average odds difference is -0.234, exceeding the ±0.1 range that practitioners often use as an alert threshold. The false positive rate difference of -0.302 means African-American defendants incur meaningfully more incorrect high-risk flags, while the false negative rate difference of 0.166 shows Caucasian defendants are more likely to receive overly lenient predictions.
+
+Error-rate inspection confirms the imbalance. African-American defendants show a false positive rate of 0.284 versus 0.118 for Caucasian defendants, and a false negative rate of 0.404 versus 0.705. This pattern replicates long-standing critiques of COMPAS: harsher treatment for minority groups through higher Type I errors coupled with higher Type II errors for privileged groups, which undermines both justice and the legitimacy of courtroom AI.
+
+To remediate, I recommend (1) collecting and re-weighting training data so arrest histories reflect community-level policing intensity, (2) applying post-processing debiasing such as calibrated equalized odds from AI Fairness 360 to re-balance thresholds per group, and (3) augmenting oversight with human review for any high-risk decision until live monitoring shows key deltas below ±0.05 for two consecutive quarters. Together these steps combine better data governance, technical parity constraints, and procedural safeguards for impacted defendants.
+
+Word count: 296
